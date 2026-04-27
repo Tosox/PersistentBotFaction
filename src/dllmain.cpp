@@ -51,7 +51,7 @@ namespace {
     }
 
     int __fastcall HookedApplyPlayerSetupChange(void* _this, void* edx, int playerSlot, int setupCategory, int rawTeamValue,
-        int normalizedTeamValue, int selectionValue, int optionValue, void* slotAuxData) {
+                                                int normalizedTeamValue, int selectionValue, int optionValue, void* slotAuxData) {
         HandleFactionCache(playerSlot, setupCategory, selectionValue, slotAuxData);
 
         return oFnApplyPlayerSetupChange(_this, playerSlot, setupCategory, rawTeamValue,
@@ -74,19 +74,10 @@ namespace {
             return false;
         }
 
-        if (!ModSDK::Hooks::EnableHook(tApplyPlayerSetupChange)) {
-            ModSDK::Dialogs::ShowError("Failed to enable ApplyPlayerSetupChange hook");
-            return false;
-        }
-
         return true;
     }
 
     bool OnInitialize() {
-        return true;
-    }
-
-    bool OnModsLoaded() {
         return SetupHook();
     }
 
@@ -99,10 +90,9 @@ namespace {
         .size = sizeof(CoHModSDKModuleV1),
         .modId = "de.tosox.persistentbotfaction",
         .name = "Persistent Bot Faction",
-        .version = "1.1.0",
+        .version = "1.2.0",
         .author = "Tosox",
         .OnInitialize = &OnInitialize,
-        .OnModsLoaded = &OnModsLoaded,
         .OnShutdown = &OnShutdown
     };
 }
